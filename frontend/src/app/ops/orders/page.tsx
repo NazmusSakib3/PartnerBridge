@@ -181,7 +181,10 @@ export default function OrdersPage() {
           value={qty}
           onChange={(e) => setQty(Number(e.target.value))}
         />
-        <button className="rounded-lg bg-[var(--accent)] px-3 py-2 font-medium hover:bg-[var(--accent-strong)]">
+        <button
+          type="submit"
+          className="rounded-lg bg-[var(--accent)] px-3 py-2 font-medium hover:bg-[var(--accent-strong)]"
+        >
           Create draft
         </button>
       </form>

@@ -146,7 +146,10 @@ export default function ProductsPage() {
           onChange={(e) => setPrice(e.target.value)}
           required
         />
-        <button className="rounded-lg bg-[var(--accent)] px-3 py-2 font-medium hover:bg-[var(--accent-strong)]">
+        <button
+          type="submit"
+          className="rounded-lg bg-[var(--accent)] px-3 py-2 font-medium hover:bg-[var(--accent-strong)]"
+        >
           Add product
         </button>
       </form>

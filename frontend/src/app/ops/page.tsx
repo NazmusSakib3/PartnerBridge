@@ -31,7 +31,7 @@ export default function OpsOverviewPage() {
         setError(err instanceof Error ? err.message : "Failed to load");
       }
     }
-    load();
+    void load();
   }, []);
 
   return (
