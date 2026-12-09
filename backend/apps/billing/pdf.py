@@ -1,0 +1,55 @@
+from pathlib import Path
+
+from django.conf import settings
+from reportlab.lib.pagesizes import letter
+from reportlab.pdfgen import canvas
+
+from .models import Invoice
+
+
+def generate_invoice_pdf(invoice: Invoice) -> str:
+    media_dir = Path(settings.MEDIA_ROOT) / "invoices"
+    media_dir.mkdir(parents=True, exist_ok=True)
+    relative = f"invoices/{invoice.number}.pdf"
+    absolute = Path(settings.MEDIA_ROOT) / relative
+
+    c = canvas.Canvas(str(absolute), pagesize=letter)
+    width, height = letter
+    y = height - 72
+
+    c.setFont("Helvetica-Bold", 16)
+    c.drawString(72, y, "PartnerBridge Invoice")
+    y -= 36
+
+    c.setFont("Helvetica", 11)
+    lines = [
+        f"Invoice #: {invoice.number}",
+        f"Order: {invoice.order.reference}",
+        f"Partner: {invoice.partner_organization.name}",
+        f"Status: {invoice.status}",
+        f"Amount: {invoice.amount}",
+        f"Issued: {invoice.issued_at or '—'}",
+    ]
+    for line in lines:
+        c.drawString(72, y, line)
+        y -= 18
+
+    y -= 12
+    c.setFont("Helvetica-Bold", 11)
+    c.drawString(72, y, "Line items")
+    y -= 18
+    c.setFont("Helvetica", 10)
+    for line in invoice.order.lines.select_related("product"):
+        c.drawString(
+            72,
+            y,
+            f"{line.product.sku} x{line.quantity} @ {line.unit_price} = {line.line_total}",
+        )
+        y -= 14
+        if y < 72:
+            c.showPage()
+            y = height - 72
+
+    c.showPage()
+    c.save()
+    return relative
