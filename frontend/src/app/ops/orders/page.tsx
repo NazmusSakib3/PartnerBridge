@@ -14,40 +14,59 @@ type Order = {
   partner_organization: number;
 };
 
+type OrdersPageData = {
+  orders: Order[];
+  partners: Org[];
+  internal: Org[];
+  products: Product[];
+};
+
+function nextReference() {
+  return `ORD-${Date.now().toString().slice(-6)}`;
+}
+
 export default function OrdersPage() {
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [partners, setPartners] = useState<Org[]>([]);
-  const [internal, setInternal] = useState<Org[]>([]);
-  const [products, setProducts] = useState<Product[]>([]);
+  const [data, setData] = useState<OrdersPageData | null>(null);
   const [partnerId, setPartnerId] = useState<number | "">("");
   const [orgId, setOrgId] = useState<number | "">("");
   const [productId, setProductId] = useState<number | "">("");
   const [qty, setQty] = useState(1);
-  const [reference, setReference] = useState(`ORD-${Date.now().toString().slice(-6)}`);
+  const [reference, setReference] = useState("ORD-NEW");
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
 
-  async function refresh() {
+  async function loadPage(): Promise<OrdersPageData> {
     const [o, orgs, p] = await Promise.all([
       apiFetch<{ results: Order[] }>("/api/orders/"),
       apiFetch<{ results: Org[] }>("/api/accounts/organizations/"),
       apiFetch<{ results: Product[] }>("/api/catalog/products/"),
     ]);
-    setOrders(o.results);
-    setPartners(orgs.results.filter((x) => x.org_type === "partner"));
-    setInternal(orgs.results.filter((x) => x.org_type === "internal"));
-    setProducts(p.results);
-    if (!partnerId && orgs.results.find((x) => x.org_type === "partner")) {
-      setPartnerId(orgs.results.find((x) => x.org_type === "partner")!.id);
-    }
-    if (!orgId && orgs.results.find((x) => x.org_type === "internal")) {
-      setOrgId(orgs.results.find((x) => x.org_type === "internal")!.id);
-    }
-    if (!productId && p.results[0]) setProductId(p.results[0].id);
+    return {
+      orders: o.results,
+      partners: orgs.results.filter((x) => x.org_type === "partner"),
+      internal: orgs.results.filter((x) => x.org_type === "internal"),
+      products: p.results,
+    };
   }
 
   useEffect(() => {
-    refresh().catch((err) => setError(err instanceof Error ? err.message : "Failed"));
+    let cancelled = false;
+    loadPage()
+      .then((next) => {
+        if (cancelled) return;
+        setData(next);
+        setPartnerId((current) => current || next.partners[0]?.id || "");
+        setOrgId((current) => current || next.internal[0]?.id || "");
+        setProductId((current) => current || next.products[0]?.id || "");
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function onCreate(e: FormEvent) {
@@ -66,9 +85,10 @@ export default function OrdersPage() {
           lines: [{ product: productId, quantity: qty }],
         }),
       });
-      setReference(`ORD-${Date.now().toString().slice(-6)}`);
+      setReference(nextReference());
       setMessage("Draft order created");
-      await refresh();
+      const next = await loadPage();
+      setData(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Create failed");
     }
@@ -80,7 +100,8 @@ export default function OrdersPage() {
     try {
       await apiFetch(`/api/orders/${id}/${action}/`, { method: "POST" });
       setMessage(`Order ${action}ed`);
-      await refresh();
+      const next = await loadPage();
+      setData(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Action failed");
     }
@@ -92,11 +113,17 @@ export default function OrdersPage() {
     try {
       await apiFetch(`/api/billing/from-order/${orderId}/`, { method: "POST" });
       setMessage("Invoice queued (Celery PDF + email)");
-      await refresh();
+      const next = await loadPage();
+      setData(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Invoice failed");
     }
   }
+
+  const orders = data?.orders ?? [];
+  const partners = data?.partners ?? [];
+  const internal = data?.internal ?? [];
+  const products = data?.products ?? [];
 
   return (
     <AppShell mode="ops">

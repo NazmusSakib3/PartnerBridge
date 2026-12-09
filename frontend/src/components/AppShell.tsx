@@ -2,35 +2,44 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ReactNode, useEffect, useState } from "react";
-import { AuthUser, clearTokens, loadUser } from "@/lib/api";
+import { ReactNode, useEffect, useSyncExternalStore } from "react";
+import { clearTokens, loadUser } from "@/lib/api";
 
 type Props = {
   children: ReactNode;
   mode: "ops" | "partner";
 };
 
+function subscribe() {
+  return () => undefined;
+}
+
+function getClientUser() {
+  return loadUser();
+}
+
+function getServerUser() {
+  return null;
+}
+
 export function AppShell({ children, mode }: Props) {
   const router = useRouter();
   const pathname = usePathname();
-  const [user, setUser] = useState<AuthUser | null>(null);
+  const user = useSyncExternalStore(subscribe, getClientUser, getServerUser);
 
   useEffect(() => {
-    const u = loadUser();
-    if (!u) {
+    if (!user) {
       router.replace("/");
       return;
     }
-    if (mode === "ops" && u.role === "partner") {
+    if (mode === "ops" && user.role === "partner") {
       router.replace("/partner");
       return;
     }
-    if (mode === "partner" && u.role !== "partner") {
+    if (mode === "partner" && user.role !== "partner") {
       router.replace("/ops");
-      return;
     }
-    setUser(u);
-  }, [mode, router]);
+  }, [mode, router, user]);
 
   if (!user) {
     return (

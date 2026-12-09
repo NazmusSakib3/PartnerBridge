@@ -20,27 +20,43 @@ type Product = {
 
 type Org = { id: number; name: string; org_type: string };
 
+type CatalogData = {
+  products: Product[];
+  orgs: Org[];
+};
+
 export default function ProductsPage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [orgs, setOrgs] = useState<Org[]>([]);
+  const [data, setData] = useState<CatalogData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sku, setSku] = useState("");
   const [name, setName] = useState("");
   const [price, setPrice] = useState("10.00");
   const [orgId, setOrgId] = useState<number | "">("");
 
-  async function refresh() {
+  async function loadCatalog(): Promise<CatalogData> {
     const [p, o] = await Promise.all([
       apiFetch<{ results: Product[] }>("/api/catalog/products/"),
       apiFetch<{ results: Org[] }>("/api/accounts/organizations/?org_type=internal"),
     ]);
-    setProducts(p.results);
-    setOrgs(o.results);
-    if (!orgId && o.results[0]) setOrgId(o.results[0].id);
+    return { products: p.results, orgs: o.results };
   }
 
   useEffect(() => {
-    refresh().catch((err) => setError(err instanceof Error ? err.message : "Failed"));
+    let cancelled = false;
+    loadCatalog()
+      .then((next) => {
+        if (cancelled) return;
+        setData(next);
+        setOrgId((current) => current || next.orgs[0]?.id || "");
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function onCreate(e: FormEvent) {
@@ -61,7 +77,9 @@ export default function ProductsPage() {
       });
       setSku("");
       setName("");
-      await refresh();
+      const next = await loadCatalog();
+      setData(next);
+      setOrgId((current) => current || next.orgs[0]?.id || "");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Create failed");
     }
@@ -77,11 +95,15 @@ export default function ProductsPage() {
           note: "UI adjustment",
         }),
       });
-      await refresh();
+      const next = await loadCatalog();
+      setData(next);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Adjust failed");
     }
   }
+
+  const products = data?.products ?? [];
+  const orgs = data?.orgs ?? [];
 
   return (
     <AppShell mode="ops">
