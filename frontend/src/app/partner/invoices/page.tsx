@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AppShell } from "@/components/AppShell";
+import { apiFetch } from "@/lib/api";
+
+type Invoice = {
+  id: number;
+  number: string;
+  order_reference: string;
+  status: string;
+  amount: string;
+};
+
+export default function PartnerInvoicesPage() {
+  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    apiFetch<{ results: Invoice[] }>("/api/billing/")
+      .then((data) => setInvoices(data.results))
+      .catch((err) => setError(err instanceof Error ? err.message : "Failed"));
+  }, []);
+
+  return (
+    <AppShell mode="partner">
+      <h1 className="text-2xl font-semibold mb-6">My invoices</h1>
+      {error && <p className="text-[var(--danger)] mb-4">{error}</p>}
+      <div className="rounded-xl border border-[var(--line)] overflow-hidden bg-[var(--bg-elevated)]">
+        <table className="w-full text-sm">
+          <thead className="text-left text-[var(--muted)]">
+            <tr>
+              <th className="px-4 py-2">Number</th>
+              <th className="px-4 py-2">Order</th>
+              <th className="px-4 py-2">Status</th>
+              <th className="px-4 py-2">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {invoices.map((inv) => (
+              <tr key={inv.id} className="border-t border-[var(--line)]">
+                <td className="px-4 py-2">{inv.number}</td>
+                <td className="px-4 py-2">{inv.order_reference}</td>
+                <td className="px-4 py-2 capitalize">{inv.status}</td>
+                <td className="px-4 py-2">{inv.amount}</td>
+              </tr>
+            ))}
+            {!invoices.length && (
+              <tr>
+                <td colSpan={4} className="px-4 py-6 text-[var(--muted)]">
+                  No invoices yet.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+    </AppShell>
+  );
+}
