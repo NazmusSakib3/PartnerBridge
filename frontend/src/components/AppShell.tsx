@@ -93,6 +93,7 @@ export function AppShell({ children, mode }: Props) {
               {user.organization ? ` · ${user.organization.name}` : ""}
             </span>
             <button
+              type="button"
               className="rounded-md border border-[var(--line)] px-3 py-1.5 hover:bg-[var(--bg-soft)]"
               onClick={() => {
                 clearTokens();

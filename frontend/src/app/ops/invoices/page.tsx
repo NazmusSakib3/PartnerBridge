@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, openInvoicePdf } from "@/lib/api";
 
 type Invoice = {
   id: number;
@@ -23,6 +23,14 @@ export default function InvoicesPage() {
       .then((data) => setInvoices(data.results))
       .catch((err) => setError(err instanceof Error ? err.message : "Failed"));
   }, []);
+
+  async function handleDownload(inv: Invoice) {
+    try {
+      await openInvoicePdf(inv.id, inv.number);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to download PDF");
+    }
+  }
 
   return (
     <AppShell mode="ops">
@@ -46,8 +54,16 @@ export default function InvoicesPage() {
                 <td className="px-4 py-2">{inv.order_reference}</td>
                 <td className="px-4 py-2 capitalize">{inv.status}</td>
                 <td className="px-4 py-2">{inv.amount}</td>
-                <td className="px-4 py-2 text-[var(--muted)]">
-                  {inv.pdf_path || "pending…"}
+                <td className="px-4 py-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleDownload(inv);
+                    }}
+                    className="text-xs px-2.5 py-1 rounded border border-[var(--line)] text-[var(--accent)] hover:bg-[var(--bg)]"
+                  >
+                    Download PDF
+                  </button>
                 </td>
               </tr>
             ))}

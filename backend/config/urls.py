@@ -1,11 +1,26 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+
+def api_root(_request):
+    return JsonResponse(
+        {
+            "service": "PartnerBridge API",
+            "status": "ok",
+            "docs": "/api/docs/",
+            "schema": "/api/schema/",
+        }
+    )
+
+
 urlpatterns = [
+    path("", api_root, name="api-root"),
+    path("api/health/", api_root, name="api-health"),
     path("admin/", admin.site.urls),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),

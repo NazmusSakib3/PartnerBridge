@@ -1,3 +1,4 @@
+from django.http import HttpResponse
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
@@ -8,6 +9,7 @@ from apps.orders.models import Order
 from apps.orders.services import OrderTransitionError
 
 from .models import Invoice
+from .pdf import render_invoice_pdf_bytes
 from .serializers import InvoiceSerializer
 from .services import create_invoice_for_order
 from .tasks import generate_and_issue_invoice
@@ -44,4 +46,13 @@ class InvoiceViewSet(viewsets.ReadOnlyModelViewSet):
         except OrderTransitionError as exc:
             raise ValidationError(str(exc)) from exc
         generate_and_issue_invoice.delay(invoice.id)
+        invoice.refresh_from_db()
         return Response(InvoiceSerializer(invoice).data, status=status.HTTP_202_ACCEPTED)
+
+    @action(detail=True, methods=["get"], url_path="pdf")
+    def download_pdf(self, request, pk=None):
+        invoice = self.get_object()
+        pdf_bytes = render_invoice_pdf_bytes(invoice)
+        response = HttpResponse(pdf_bytes, content_type="application/pdf")
+        response["Content-Disposition"] = f'inline; filename="{invoice.number}.pdf"'
+        return response

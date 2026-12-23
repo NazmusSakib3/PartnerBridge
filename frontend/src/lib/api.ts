@@ -33,23 +33,42 @@ export function setTokens(tokens: Tokens) {
   localStorage.setItem("pb_refresh", tokens.refresh);
 }
 
+let cachedUserRaw: string | null = null;
+let cachedUser: AuthUser | null = null;
+
 export function clearTokens() {
+  cachedUserRaw = null;
+  cachedUser = null;
   localStorage.removeItem("pb_access");
   localStorage.removeItem("pb_refresh");
   localStorage.removeItem("pb_user");
 }
 
 export function saveUser(user: AuthUser) {
-  localStorage.setItem("pb_user", JSON.stringify(user));
+  const raw = JSON.stringify(user);
+  cachedUserRaw = raw;
+  cachedUser = user;
+  localStorage.setItem("pb_user", raw);
 }
 
 export function loadUser(): AuthUser | null {
   if (typeof window === "undefined") return null;
   const raw = localStorage.getItem("pb_user");
-  if (!raw) return null;
+  if (!raw) {
+    cachedUserRaw = null;
+    cachedUser = null;
+    return null;
+  }
+  if (raw === cachedUserRaw) {
+    return cachedUser;
+  }
   try {
-    return JSON.parse(raw) as AuthUser;
+    cachedUser = JSON.parse(raw) as AuthUser;
+    cachedUserRaw = raw;
+    return cachedUser;
   } catch {
+    cachedUserRaw = null;
+    cachedUser = null;
     return null;
   }
 }
@@ -92,4 +111,25 @@ export async function login(username: string, password: string) {
   const me = await apiFetch<AuthUser>("/api/accounts/me/");
   saveUser(me);
   return me;
+}
+
+export async function openInvoicePdf(invoiceId: number, number: string) {
+  const headers = new Headers();
+  const token = getAccessToken();
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  const res = await fetch(`${API_URL}/api/billing/${invoiceId}/pdf/`, { headers });
+  if (!res.ok) {
+    throw new Error(`Failed to load PDF (${res.status})`);
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.download = `${number}.pdf`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }

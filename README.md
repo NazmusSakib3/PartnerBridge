@@ -4,6 +4,12 @@ Multi-tenant partner-facing ERP portal — internal ops console + external partn
 
 **Stack:** Django · Django REST Framework · Celery · Redis · PostgreSQL · Next.js · TypeScript · Docker
 
+## Live Demo
+
+- **Web App (Ops Console + Partner Portal):** [https://partnerbridge-nine.vercel.app](https://partnerbridge-nine.vercel.app)
+- **API Swagger Docs (OpenAPI):** [https://partnerbridge-api.vercel.app/api/docs/](https://partnerbridge-api.vercel.app/api/docs/)
+- **API Health:** [https://partnerbridge-api.vercel.app/api/health/](https://partnerbridge-api.vercel.app/api/health/)
+
 ## Why this project
 
 Built as a portfolio piece aligned with ERP / partner-portal full-stack roles: Django backend, Celery background jobs, Next.js frontend, JWT/RBAC, and org-scoped multi-tenancy.

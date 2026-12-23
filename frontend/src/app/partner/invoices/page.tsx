@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/AppShell";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, openInvoicePdf } from "@/lib/api";
 
 type Invoice = {
   id: number;
@@ -22,6 +22,14 @@ export default function PartnerInvoicesPage() {
       .catch((err) => setError(err instanceof Error ? err.message : "Failed"));
   }, []);
 
+  async function handleDownload(inv: Invoice) {
+    try {
+      await openInvoicePdf(inv.id, inv.number);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to download PDF");
+    }
+  }
+
   return (
     <AppShell mode="partner">
       <h1 className="text-2xl font-semibold mb-6">My invoices</h1>
@@ -34,6 +42,7 @@ export default function PartnerInvoicesPage() {
               <th className="px-4 py-2">Order</th>
               <th className="px-4 py-2">Status</th>
               <th className="px-4 py-2">Amount</th>
+              <th className="px-4 py-2">PDF</th>
             </tr>
           </thead>
           <tbody>
@@ -43,11 +52,22 @@ export default function PartnerInvoicesPage() {
                 <td className="px-4 py-2">{inv.order_reference}</td>
                 <td className="px-4 py-2 capitalize">{inv.status}</td>
                 <td className="px-4 py-2">{inv.amount}</td>
+                <td className="px-4 py-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void handleDownload(inv);
+                    }}
+                    className="text-xs px-2.5 py-1 rounded border border-[var(--line)] text-[var(--accent)] hover:bg-[var(--bg)]"
+                  >
+                    Download PDF
+                  </button>
+                </td>
               </tr>
             ))}
             {!invoices.length && (
               <tr>
-                <td colSpan={4} className="px-4 py-6 text-[var(--muted)]">
+                <td colSpan={5} className="px-4 py-6 text-[var(--muted)]">
                   No invoices yet.
                 </td>
               </tr>
