@@ -37,12 +37,16 @@ Redis ◄── Celery worker / beat
 PDF invoices · email notifications · stock reconciliation
 ```
 
+## Observability (live API)
+
+Set `SENTRY_DSN` on the **Django API** Vercel project to enable [Sentry](https://sentry.io) error reporting (optional `SENTRY_ENVIRONMENT`, `SENTRY_TRACES_SAMPLE_RATE`). Unhandled exceptions in production include stack traces when a DSN is present.
+
 ## CI
 
 GitHub Actions runs on every push/PR to `main`:
 
-- **Backend:** Django check, migrations, seed, unit/API tests (SQLite in CI)
-- **Frontend:** `npm ci`, lint, production build
+- **Backend:** Django check, migrations, seed, `manage.py test` (SQLite; includes billing invoice totals + partner scoping)
+- **Frontend:** `npm ci`, lint, `npm run test` (Vitest component tests), production build
 
 Setup: copy [`docs/ci-workflow.yml`](docs/ci-workflow.yml) to `.github/workflows/ci.yml` before the first push.
 

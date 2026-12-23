@@ -3,8 +3,10 @@ import urllib.parse
 from datetime import timedelta
 from pathlib import Path
 
+import sentry_sdk
 from celery.schedules import crontab
 from dotenv import load_dotenv
+from sentry_sdk.integrations.django import DjangoIntegration
 
 load_dotenv()
 
@@ -210,3 +212,16 @@ EMAIL_BACKEND = os.getenv(
     "django.core.mail.backends.console.EmailBackend",
 )
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "noreply@partnerbridge.local")
+
+SENTRY_DSN = os.getenv("SENTRY_DSN", "").strip()
+if SENTRY_DSN:
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        integrations=[DjangoIntegration()],
+        traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "0")),
+        send_default_pii=False,
+        environment=os.getenv(
+            "SENTRY_ENVIRONMENT",
+            "production" if IS_VERCEL else "development",
+        ),
+    )
