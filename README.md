@@ -10,6 +10,14 @@ Multi-tenant partner-facing ERP portal — internal ops console + external partn
 - **API Swagger Docs (OpenAPI):** [https://partnerbridge-api.vercel.app/api/docs/](https://partnerbridge-api.vercel.app/api/docs/)
 - **API Health:** [https://partnerbridge-api.vercel.app/api/health/](https://partnerbridge-api.vercel.app/api/health/)
 
+## Live architecture
+
+```mermaid
+flowchart LR
+  ui["Next.js frontend (Vercel)"] --> api["Django API (Vercel)"]
+  api --> db[("Neon Postgres")]
+```
+
 ## Why this project
 
 Built as a portfolio piece aligned with ERP / partner-portal full-stack roles: Django backend, Celery background jobs, Next.js frontend, JWT/RBAC, and org-scoped multi-tenancy.
@@ -38,6 +46,12 @@ GitHub Actions runs on every push/PR to `main`:
 
 Setup: copy [`docs/ci-workflow.yml`](docs/ci-workflow.yml) to `.github/workflows/ci.yml` before the first push.
 
+## Code quality
+
+SonarCloud quality gate on `main`: **Passed**. Reliability **A**, Maintainability **A**, Security **D** (overall; new-code security is A).
+
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=NazmusSakib3_PartnerBridge&metric=alert_status)](https://sonarcloud.io/project/overview?id=NazmusSakib3_PartnerBridge)
+
 ## Quick start
 
 ```bash
@@ -51,6 +65,8 @@ docker compose up --build
 - Django admin: http://localhost:8000/admin/
 
 ### Demo logins
+
+Authentication is stubbed with these demo accounts for demonstration purposes.
 
 | User | Password | Role |
 |------|----------|------|
