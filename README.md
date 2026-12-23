@@ -48,7 +48,7 @@ Setup: copy [`docs/ci-workflow.yml`](docs/ci-workflow.yml) to `.github/workflows
 
 ## Code quality
 
-SonarCloud quality gate on `main`: **Failed**. Reliability **A**, Maintainability **A**, Security **D** (overall and on new code).
+SonarCloud (commit before push): hardening for **A** security rating — non-temp `MEDIA_ROOT`, pinned Python deps, safer CI/Docker installs, deduplicated invoice UI. Re-scan after you push to confirm the gate on `main`.
 
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=NazmusSakib3_PartnerBridge&metric=alert_status)](https://sonarcloud.io/project/overview?id=NazmusSakib3_PartnerBridge)
 

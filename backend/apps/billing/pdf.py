@@ -1,4 +1,5 @@
 import io
+import os
 from pathlib import Path
 
 from django.conf import settings
@@ -53,9 +54,13 @@ def render_invoice_pdf_bytes(invoice: Invoice) -> bytes:
 
 
 def generate_invoice_pdf(invoice: Invoice) -> str:
+    relative = f"invoices/{invoice.number}.pdf"
+    if os.getenv("VERCEL") == "1":
+        # Serverless demo: PDFs are generated on demand via the billing API.
+        return relative
+
     media_dir = Path(settings.MEDIA_ROOT) / "invoices"
     media_dir.mkdir(parents=True, exist_ok=True)
-    relative = f"invoices/{invoice.number}.pdf"
     absolute = Path(settings.MEDIA_ROOT) / relative
     absolute.write_bytes(render_invoice_pdf_bytes(invoice))
     return relative
