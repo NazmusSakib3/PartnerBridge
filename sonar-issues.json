@@ -1,0 +1,667 @@
+﻿sonar :      Using project key: NazmusSakib3_PartnerBridge
+At line:1 char:22
++ ... tnerBridge; sonar list issues -p NazmusSakib3_PartnerBridge --branch  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (     Using proj...3_PartnerBridge:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "total": 12,
+  "p": 1,
+  "ps": 100,
+  "paging": {
+    "pageIndex": 1,
+    "pageSize": 100,
+    "total": 12
+  },
+  "effortTotal": 332,
+  "debtTotal": 332,
+  "issues": [
+    {
+      "key": "AaKkoXIwtN3A5oRVsyrU",
+      "rule": "docker:S8544",
+      "severity": "MAJOR",
+      "component": "NazmusSakib3_PartnerBridge:backend/Dockerfile",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 15,
+      "hash": "a77e0f9ea6c50138625f40ae1cc67488",
+      "textRange": {
+        "startLine": 15,
+        "endLine": 15,
+        "startOffset": 4,
+        "endOffset": 70
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "effort": "1h",
+      "debt": "1h",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [],
+      "creationDate": "2026-12-23T20:38:33+0000",
+      "updateDate": "2026-12-23T20:38:55+0000",
+      "type": "VULNERABILITY",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "f38535c9-6b33-4a5e-950f-1e7d2d13211e",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKkoXIFtN3A5oRVsyrT",
+      "rule": "python:S3516",
+      "severity": "BLOCKER",
+      "component": "NazmusSakib3_PartnerBridge:backend/apps/billing/pdf.py",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 56,
+      "hash": "e0805e6b9791ff03fd01b8da8ecfc156",
+      "textRange": {
+        "startLine": 56,
+        "endLine": 56,
+        "startOffset": 4,
+        "endOffset": 24
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "NazmusSakib3_PartnerBridge:backend/apps/billing/pdf.py",
+              "textRange": {
+                "startLine": 66,
+                "endLine": 66,
+                "startOffset": 4,
+                "endOffset": 19
+              },
+              "msg": "returned value"
+            }
+          ]
+        },
+        {
+          "locations": [
+            {
+              "component": "NazmusSakib3_PartnerBridge:backend/apps/billing/pdf.py",
+              "textRange": {
+                "startLine": 60,
+                "endLine": 60,
+                "startOffset": 8,
+                "endOffset": 23
+              },
+              "msg": "returned value"
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Refactor this method to not always return the same value.",
+      "effort": "2min",
+      "debt": "2min",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "confusing",
+        "design"
+      ],
+      "creationDate": "2026-12-23T20:38:33+0000",
+      "updateDate": "2026-12-23T20:38:55+0000",
+      "type": "CODE_SMELL",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "LOGICAL",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "f38535c9-6b33-4a5e-950f-1e7d2d13211e",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaKkoXI4tN3A5oRVsyrV",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "NazmusSakib3_PartnerBridge:frontend/src/components/InvoiceListTable.tsx",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 12,
+      "hash": "d7a4fa2027dc7fac85b4c351a8625efa",
+      "textRange": {
+        "startLine": 12,
+        "endLine": 12,
+        "startOffset": 33,
+        "endOffset": 85
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "react",
+        "type-dependent"
+      ],
+      "creationDate": "2026-12-23T20:38:33+0000",
+      "updateDate": "2026-12-23T20:38:55+0000",
+      "type": "CODE_SMELL",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "f38535c9-6b33-4a5e-950f-1e7d2d13211e",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJayxqEzva9TvcVDr_j",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "NazmusSakib3_PartnerBridge:frontend/src/app/ops/page.tsx",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 83,
+      "hash": "0b053323bd0ba5acaa7ea79879641f77",
+      "textRange": {
+        "startLine": 83,
+        "endLine": 83,
+        "startOffset": 14,
+        "endOffset": 64
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "react",
+        "type-dependent"
+      ],
+      "creationDate": "2026-12-09T12:20:53+0000",
+      "updateDate": "2026-12-09T12:32:43+0000",
+      "type": "CODE_SMELL",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "4365aa81-b40a-42dd-ac84-4be913144a8a",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJayxoszva9TvcVDr_f",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "NazmusSakib3_PartnerBridge:frontend/src/app/partner/page.tsx",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 62,
+      "hash": "0b053323bd0ba5acaa7ea79879641f77",
+      "textRange": {
+        "startLine": 62,
+        "endLine": 62,
+        "startOffset": 14,
+        "endOffset": 64
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "react",
+        "type-dependent"
+      ],
+      "creationDate": "2026-12-09T12:20:53+0000",
+      "updateDate": "2026-12-09T12:32:43+0000",
+      "type": "CODE_SMELL",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "4365aa81-b40a-42dd-ac84-4be913144a8a",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJayxoszva9TvcVDr_g",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "NazmusSakib3_PartnerBridge:frontend/src/app/partner/page.tsx",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 71,
+      "hash": "a9abbfd62f34f0527b8ad0c5adf9d423",
+      "textRange": {
+        "startLine": 71,
+        "endLine": 71,
+        "startOffset": 15,
+        "endOffset": 80
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "react",
+        "type-dependent"
+      ],
+      "creationDate": "2026-12-09T12:20:53+0000",
+      "updateDate": "2026-12-09T12:32:43+0000",
+      "type": "CODE_SMELL",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "4365aa81-b40a-42dd-ac84-4be913144a8a",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJayxoszva9TvcVDr_h",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "NazmusSakib3_PartnerBridge:frontend/src/app/partner/page.tsx",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 82,
+      "hash": "5cf98472cfa10c3d45058fd6eb68f731",
+      "textRange": {
+        "startLine": 82,
+        "endLine": 82,
+        "startOffset": 13,
+        "endOffset": 79
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "react",
+        "type-dependent"
+      ],
+      "creationDate": "2026-12-09T12:20:53+0000",
+      "updateDate": "2026-12-09T12:32:43+0000",
+      "type": "CODE_SMELL",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "4365aa81-b40a-42dd-ac84-4be913144a8a",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJayxqPzva9TvcVDr_m",
+      "rule": "typescript:S6759",
+      "severity": "MINOR",
+      "component": "NazmusSakib3_PartnerBridge:frontend/src/components/AppShell.tsx",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 25,
+      "hash": "a14b92211267f9c2087e04b2233a2316",
+      "textRange": {
+        "startLine": 25,
+        "endLine": 25,
+        "startOffset": 25,
+        "endOffset": 50
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Mark the props of the component as read-only.",
+      "effort": "5min",
+      "debt": "5min",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "react",
+        "type-dependent"
+      ],
+      "creationDate": "2026-12-09T12:20:53+0000",
+      "updateDate": "2026-12-09T12:32:43+0000",
+      "type": "CODE_SMELL",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "4365aa81-b40a-42dd-ac84-4be913144a8a",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJZ8NpdcXMhemWBcTJm",
+      "rule": "githubactions:S8541",
+      "severity": "MAJOR",
+      "component": "NazmusSakib3_PartnerBridge:.github/workflows/ci.yml",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 40,
+      "hash": "8ba2f524988a5cc075e5ec2d9686cb4a",
+      "textRange": {
+        "startLine": 40,
+        "endLine": 40,
+        "startOffset": 10,
+        "endOffset": 31
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+      "effort": "1h",
+      "debt": "1h",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2026-12-09T08:31:06+0000",
+      "updateDate": "2026-12-09T08:34:30+0000",
+      "type": "VULNERABILITY",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "66023fbe-f49b-44e4-9823-657098c76c2d",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJZ8NpdcXMhemWBcTJn",
+      "rule": "githubactions:S8544",
+      "severity": "MAJOR",
+      "component": "NazmusSakib3_PartnerBridge:.github/workflows/ci.yml",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 40,
+      "hash": "8ba2f524988a5cc075e5ec2d9686cb4a",
+      "textRange": {
+        "startLine": 40,
+        "endLine": 40,
+        "startOffset": 10,
+        "endOffset": 41
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "effort": "1h",
+      "debt": "1h",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [],
+      "creationDate": "2026-12-09T08:31:06+0000",
+      "updateDate": "2026-12-09T08:34:30+0000",
+      "type": "VULNERABILITY",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "66023fbe-f49b-44e4-9823-657098c76c2d",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJZ8NpdcXMhemWBcTJo",
+      "rule": "githubactions:S8541",
+      "severity": "MAJOR",
+      "component": "NazmusSakib3_PartnerBridge:.github/workflows/ci.yml",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 41,
+      "hash": "d797cdf637faab4c1ee8a36497faad7a",
+      "textRange": {
+        "startLine": 41,
+        "endLine": 41,
+        "startOffset": 10,
+        "endOffset": 21
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Omitting \"--only-binary :all:\" can lead to the execution of setup scripts. Make sure it is safe here.",
+      "effort": "1h",
+      "debt": "1h",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [
+        "cwe"
+      ],
+      "creationDate": "2026-12-09T08:31:06+0000",
+      "updateDate": "2026-12-09T08:34:30+0000",
+      "type": "VULNERABILITY",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "66023fbe-f49b-44e4-9823-657098c76c2d",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    },
+    {
+      "key": "AaJZ8NpdcXMhemWBcTJp",
+      "rule": "githubactions:S8544",
+      "severity": "MAJOR",
+      "component": "NazmusSakib3_PartnerBridge:.github/workflows/ci.yml",
+      "project": "NazmusSakib3_PartnerBridge",
+      "line": 41,
+      "hash": "d797cdf637faab4c1ee8a36497faad7a",
+      "textRange": {
+        "startLine": 41,
+        "endLine": 41,
+        "startOffset": 10,
+        "endOffset": 41
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Using dependencies without locking resolved versions is security-sensitive.",
+      "effort": "1h",
+      "debt": "1h",
+      "assignee": "NazmusSakib3-gc3UX@github",
+      "author": "sakibnazmus39@gmail.com",
+      "tags": [],
+      "creationDate": "2026-12-09T08:31:06+0000",
+      "updateDate": "2026-12-09T08:34:30+0000",
+      "type": "VULNERABILITY",
+      "organization": "nazmussakib3",
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "projectName": "PartnerBridge",
+      "internalTags": [],
+      "lastChangeAnalysisUuid": "66023fbe-f49b-44e4-9823-657098c76c2d",
+      "lastChangeSource": "ANALYSIS",
+      "producer": "SCANNER"
+    }
+  ],
+  "components": [
+    {
+      "organization": "nazmussakib3",
+      "key": "NazmusSakib3_PartnerBridge:frontend/src/components/InvoiceListTable.tsx",
+      "uuid": "AaKkoW_ItN3A5oRVsyrS",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "InvoiceListTable.tsx",
+      "longName": "frontend/src/components/InvoiceListTable.tsx",
+      "path": "frontend/src/components/InvoiceListTable.tsx"
+    },
+    {
+      "organization": "nazmussakib3",
+      "key": "NazmusSakib3_PartnerBridge:backend/Dockerfile",
+      "uuid": "AaJZ8NdYcXMhemWBcTJb",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "Dockerfile",
+      "longName": "backend/Dockerfile",
+      "path": "backend/Dockerfile"
+    },
+    {
+      "organization": "nazmussakib3",
+      "key": "NazmusSakib3_PartnerBridge:backend/apps/billing/pdf.py",
+      "uuid": "AaJZ8NdYcXMhemWBcTI7",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "pdf.py",
+      "longName": "backend/apps/billing/pdf.py",
+      "path": "backend/apps/billing/pdf.py"
+    },
+    {
+      "organization": "nazmussakib3",
+      "key": "NazmusSakib3_PartnerBridge",
+      "uuid": "AaJZ8G62I_V1Oav3Pqhv",
+      "enabled": true,
+      "qualifier": "TRK",
+      "name": "PartnerBridge",
+      "longName": "PartnerBridge"
+    },
+    {
+      "organization": "nazmussakib3",
+      "key": "NazmusSakib3_PartnerBridge:frontend/src/app/partner/page.tsx",
+      "uuid": "AaJayxaczva9TvcVDr_K",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "page.tsx",
+      "longName": "frontend/src/app/partner/page.tsx",
+      "path": "frontend/src/app/partner/page.tsx"
+    },
+    {
+      "organization": "nazmussakib3",
+      "key": "NazmusSakib3_PartnerBridge:frontend/src/components/AppShell.tsx",
+      "uuid": "AaJayxaczva9TvcVDr_Z",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "AppShell.tsx",
+      "longName": "frontend/src/components/AppShell.tsx",
+      "path": "frontend/src/components/AppShell.tsx"
+    },
+    {
+      "organization": "nazmussakib3",
+      "key": "NazmusSakib3_PartnerBridge:frontend/src/app/ops/page.tsx",
+      "uuid": "AaJayxaczva9TvcVDr_O",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "page.tsx",
+      "longName": "frontend/src/app/ops/page.tsx",
+      "path": "frontend/src/app/ops/page.tsx"
+    },
+    {
+      "organization": "nazmussakib3",
+      "key": "NazmusSakib3_PartnerBridge:.github/workflows/ci.yml",
+      "uuid": "AaJZ8NdYcXMhemWBcTJe",
+      "enabled": true,
+      "qualifier": "FIL",
+      "name": "ci.yml",
+      "longName": ".github/workflows/ci.yml",
+      "path": ".github/workflows/ci.yml"
+    }
+  ],
+  "organizations": [
+    {
+      "key": "nazmussakib3",
+      "name": "SakibCoDeS"
+    }
+  ],
+  "facets": []
+}

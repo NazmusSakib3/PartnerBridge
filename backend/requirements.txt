@@ -5,7 +5,7 @@ django-cors-headers==4.9.0
 django-filter==25.1
 psycopg[binary]==3.2.12
 celery[redis]==5.5.3
-redis==6.4.0
+redis==5.2.1
 gunicorn==23.0.0
 whitenoise==6.11.0
 python-dotenv==1.2.1
