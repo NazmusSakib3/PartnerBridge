@@ -36,7 +36,7 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.lock
       - name: Install dependencies
-        run: pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.lock
+        run: "pip install --no-cache-dir --only-binary :all: --require-hashes -r requirements.lock"
       - name: Django system check
         run: python manage.py check
       - name: Run migrations
